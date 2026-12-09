@@ -1,4 +1,4 @@
-/* components.css — v1.6.0. Hero timeline, conversational check-in card,
+/* components.css — v1.6.1. Hero timeline, conversational check-in card,
    pastel stat tiles, giant month numeral, chart, dialog, toast. */
 
 /* Language toggle */
@@ -85,7 +85,7 @@
   background: var(--navy); color: #fff;
   padding: 3px 12px; border-radius: 999px;
   font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
-  white-space: nowrap; box-shadow: 0 4px 14px rgba(29, 43, 74, 0.25);
+  white-space: nowrap; max-width: 100%; box-shadow: 0 4px 14px rgba(29, 43, 74, 0.25);
   transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .ongoing-line {
@@ -94,17 +94,40 @@
 }
 
 /* ---------- Conversational check-in card ---------- */
-.ask-card { display: flex; align-items: center; gap: 14px; }
-.ask-q { flex: 1; min-width: 0; }
-.ask-q .q-main { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+.ask-card { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.ask-q { min-width: 0; }
+.ask-q .q-main { font-size: 21px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
 .ask-q .q-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
-.ask-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.ask-actions { display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
 .pill-btn {
   border-radius: 999px; padding: 11px 20px;
   font-size: 15px; font-weight: 700; white-space: nowrap;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
 }
-.pill-btn:active { transform: scale(0.96); }
+.pill-btn:active { transform: scale(0.97); }
+/* Primary punch action: full-width, tall, unmissable. */
+.ask-actions .pill-btn.primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; min-height: 58px; padding: 14px 24px;
+  border: 0; background: var(--navy); color: #fff;
+  font-size: 19px; font-weight: 800; letter-spacing: 0.04em;
+  box-shadow: 0 10px 26px rgba(29, 43, 74, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.ask-actions .pill-btn.primary::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--mustard); box-shadow: 0 0 0 4px rgba(239, 195, 63, 0.25);
+  flex-shrink: 0;
+}
+.ask-actions .pill-btn.primary:disabled::before {
+  background: rgba(255, 255, 255, 0.5); box-shadow: none;
+}
+/* Manual entry: quiet secondary text action. */
+.ask-actions .pill-btn.ghost {
+  align-self: center; border: 0; background: transparent; color: var(--muted);
+  padding: 8px 16px; font-size: 14px; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: var(--hairline);
+}
 .pill-btn.primary {
   border: 0; background: var(--navy); color: #fff;
   box-shadow: 0 6px 18px rgba(29, 43, 74, 0.28);
@@ -113,10 +136,6 @@
   border: 1.5px solid var(--border); background: transparent; color: var(--navy);
 }
 .pill-btn:disabled { opacity: 0.45; box-shadow: none; }
-@media (max-width: 400px) {
-  .ask-card { flex-direction: column; align-items: stretch; }
-  .ask-actions { justify-content: flex-end; }
-}
 
 /* ---------- Pastel stat tiles ---------- */
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }

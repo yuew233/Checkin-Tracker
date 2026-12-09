@@ -323,11 +323,20 @@ function updateTimeline(now) {
   if (!open) return;
   const secs = openElapsedSeconds(now);
   if (secs === null) return;
-  $("elapsedPill").textContent = formatElapsed(secs);
+  const pill = $("elapsedPill");
+  pill.textContent = formatElapsed(secs);
   const targetSecs = (doc.settings.target || 8.1) * 3600;
   const pct = Math.min(1, secs / targetSecs);
-  $("timelineFill").style.width = `calc(${(pct * 100).toFixed(1)}% - ${(pct * 12).toFixed(1)}px)`;
-  $("elapsedPill").style.left = `calc(6px + ${(pct * 100).toFixed(1)}% - ${(pct * 12).toFixed(1)}px)`;
+  const tlWidth = $("timeline").clientWidth;
+  const trackWidth = Math.max(0, tlWidth - 12);
+  $("timelineFill").style.width = `${(pct * trackWidth).toFixed(1)}px`;
+  // Pill is centered on its position (translateX(-50%)), so clamp the center
+  // to keep the whole pill inside the card at both ends — including overtime
+  // (pct capped at 1) and the first minutes after clock-in.
+  const half = pill.offsetWidth / 2;
+  const center = 6 + pct * trackWidth;
+  const clamped = Math.min(Math.max(center, half), Math.max(half, tlWidth - half));
+  pill.style.left = `${clamped.toFixed(1)}px`;
   $("timelineEnd").classList.toggle("reached", pct >= 1);
 }
 
