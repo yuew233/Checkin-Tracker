@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>上下班打卡</title>
   <meta name="description" content="上下班打卡：本地记录上下班时间、月平均和剩余每日平均。数据只保存在这台设备上。">
-  <meta name="theme-color" content="#16324f">
+  <meta name="theme-color" content="#f6f1e4">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
@@ -26,31 +26,76 @@
   </header>
 
   <main>
-    <!-- Tab 1: punch only -->
+    <!-- Tab 1: punch -->
     <section class="tab-view active" id="view-home" aria-label="punch">
-      <div class="card punch-card">
-        <div class="today-line"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="todayLabel"></span></div>
-        <div class="live-clock" id="liveClock">--:--:--</div>
-        <button id="punchBtn" class="punch-btn punch-in" type="button">
-          <span id="elapsedTime" class="punch-elapsed" style="display:none"></span>
-          <span id="punchText" class="punch-text"></span>
-        </button>
+      <div class="card hero-card">
+        <div class="hero-top">
+          <span class="today-line"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="todayLabel"></span></span>
+          <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText"></span></span>
+        </div>
+        <div class="hero-single" id="heroSingle">
+          <span class="t-label" id="heroSingleLabel" style="display:block;color:var(--muted);font-size:12px;font-weight:600"></span>
+          <div class="hero-clock" id="liveClock">--:--</div>
+        </div>
+        <div class="hero-times" id="heroTimes" hidden>
+          <div class="hero-time">
+            <span class="t-label" data-i18n="clockIn">上班时间</span>
+            <div class="hero-clock" id="heroInTime">--:--</div>
+          </div>
+          <div class="hero-time right">
+            <span class="t-label" id="heroOutLabel"></span>
+            <div class="hero-clock expected" id="heroOutTime">--:--</div>
+          </div>
+        </div>
+        <div class="timeline" id="timeline" hidden>
+          <div class="track"></div>
+          <div class="fill" id="timelineFill"></div>
+          <div class="node start"></div>
+          <div class="node end" id="timelineEnd"></div>
+          <div class="elapsed-pill" id="elapsedPill">0:00:00</div>
+        </div>
         <div class="ongoing-line" id="ongoingLine" hidden></div>
       </div>
-      <div class="card today-record-card" id="todayRecordCard" hidden>
-        <div class="day-head">
-          <span class="day-date" id="todayRecordDate"></span>
-          <span class="day-hours" id="todayRecordHours"></span>
+
+      <div class="card ask-card" id="askCard">
+        <div class="ask-q">
+          <div class="q-main" id="askQuestion"></div>
+          <div class="q-sub" id="askSub"></div>
         </div>
-        <div class="day-times" id="todayRecordTimes"></div>
+        <div class="ask-actions">
+          <button id="manualBtn" class="pill-btn ghost" type="button" data-i18n="manualAdd">手动补录</button>
+          <button id="punchBtn" class="pill-btn primary" type="button"><span id="punchText"></span></button>
+        </div>
       </div>
 
-      <div class="card stats-card">
-        <div class="stat-row">
-          <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg><span id="monthLabel"></span></span>
-          <span class="big-number"><span id="monthAvgValue">0.0</span><span class="unit" id="monthAvgUnit"></span></span>
+      <div class="tiles">
+        <div class="tile mint">
+          <div class="tile-label" data-i18n="todayHours">今日工时</div>
+          <div class="tile-value"><span id="tileToday">0.0</span><span class="unit" data-i18n="hoursUnit">小时</span></div>
+          <div class="tile-sub" id="tileTodaySub"></div>
         </div>
-        <div class="attended" id="attendedValue"></div>
+        <div class="tile lavender">
+          <div class="tile-label" data-i18n="weekTotal">本周累计</div>
+          <div class="tile-value"><span id="tileWeek">0.0</span><span class="unit" data-i18n="hoursUnit">小时</span></div>
+          <div class="tile-sub" id="tileWeekSub"></div>
+        </div>
+        <div class="tile peach">
+          <div class="tile-label" data-i18n="streak">连续出勤</div>
+          <div class="tile-value"><span id="tileStreak">0</span><span class="unit" data-i18n="daysUnit">天</span></div>
+          <div class="tile-sub" id="tileStreakSub"></div>
+        </div>
+      </div>
+
+      <div class="card month-card">
+        <div class="giant-wrap">
+          <div class="giant-label" id="giantLabel"></div>
+          <div class="giant-num"><span id="giantDays">0</span><span class="unit" data-i18n="daysUnit">天</span></div>
+        </div>
+        <div class="month-side">
+          <span class="stat-label" id="monthLabel"></span>
+          <span class="big-number"><span id="monthAvgValue">0.0</span><span class="unit" id="monthAvgUnit"></span></span>
+          <div class="attended" id="attendedValue"></div>
+        </div>
       </div>
 
       <div class="card forecast-card" id="forecastCard">
@@ -138,7 +183,7 @@
         <p class="hint" data-i18n="localOnlyNote">数据只保存在这台设备上，不会上传到任何服务器。建议定期导出备份。</p>
       </div>
 
-      <footer class="foot">Clock-in PWA · v1.5.1</footer>
+      <footer class="foot">Clock-in PWA · v1.6.0</footer>
     </section>
   </main>
 

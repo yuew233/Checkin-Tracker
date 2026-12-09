@@ -215,61 +215,175 @@ function applyI18n() {
   $("langEn").classList.toggle("active", lang === "en");
 }
 
+function ampm(hhmm) {
+  const mins = parseHHMM(hhmm);
+  if (mins === null) return "";
+  return mins < 720 ? (lang === "zh" ? "上午" : "AM") : lang === "zh" ? "下午" : "PM";
+}
+
+function heroTimeHTML(hhmm) {
+  return `${hhmm}<span class="ampm">${ampm(hhmm)}</span>`;
+}
+
+/** Expected clock-out: floored clock-in + target-average hours (display only). */
+function expectedOutHHMM(clockIn) {
+  const inM = parseHHMM(floorHHMM(clockIn));
+  if (inM === null) return null;
+  const targetMins = Math.round((doc.settings.target || 8.1) * 60);
+  const total = inM + targetMins;
+  return `${pad2(Math.floor(total / 60) % 24)}:${pad2(total % 60)}`;
+}
+
+function setStatus(kind, text) {
+  const pill = $("statusPill");
+  pill.className = `status-pill ${kind}`;
+  $("statusText").textContent = text;
+}
+
 function renderPunch() {
   const now = new Date();
   const open = openShift();
   const today = todayRecord();
   const btn = $("punchBtn");
-  const label = $("punchText");
-  const elapsed = $("elapsedTime");
 
   $("todayLabel").textContent = `${t("today")} · ${formatDayDate(now)}`;
+  $("heroSingleLabel").textContent = t("nowLabel");
+
+  const single = $("heroSingle");
+  const times = $("heroTimes");
+  const timeline = $("timeline");
 
   if (open) {
-    label.textContent = t("punchOut");
-    btn.className = "punch-btn punch-out has-elapsed";
+    setStatus("in", t("clockedIn"));
+    single.hidden = true;
+    times.hidden = false;
+    timeline.hidden = false;
+    $("heroInTime").innerHTML = heroTimeHTML(floorHHMM(open.clockIn) ?? open.clockIn);
+    $("heroOutLabel").textContent = t("expectedOut");
+    const exp = expectedOutHHMM(open.clockIn);
+    $("heroOutTime").innerHTML = exp ? heroTimeHTML(exp) : "—";
+    $("heroOutTime").classList.add("expected");
+    $("askQuestion").textContent = t("workingQ");
+    $("askSub").textContent = t("workingSub");
+    $("punchText").textContent = t("punchOut");
     btn.disabled = false;
-    elapsed.style.display = "block";
-    updateElapsedTime(now);
+    updateTimeline(now);
   } else if (today && today.clockOut) {
-    label.textContent = t("doneToday");
-    btn.className = "punch-btn punch-done";
+    setStatus("done", t("doneToday"));
+    single.hidden = true;
+    times.hidden = false;
+    timeline.hidden = false;
+    $("heroInTime").innerHTML = heroTimeHTML(floorHHMM(today.clockIn) ?? today.clockIn);
+    $("heroOutLabel").textContent = t("clockOut");
+    $("heroOutTime").innerHTML = heroTimeHTML(floorHHMM(today.clockOut) ?? today.clockOut);
+    $("heroOutTime").classList.remove("expected");
+    const dur = durationMinutes(today.clockIn, today.clockOut);
+    $("elapsedPill").textContent = dur === null ? "—" : hoursText(dur);
+    $("elapsedPill").style.left = "50%";
+    $("timelineFill").style.width = "calc(100% - 12px)";
+    $("timelineEnd").classList.add("reached");
+    $("askQuestion").textContent = t("doneQ");
+    $("askSub").textContent = t("doneSub");
+    $("punchText").textContent = t("doneToday");
     btn.disabled = true;
-    elapsed.style.display = "none";
   } else {
-    label.textContent = t("punchIn");
-    btn.className = "punch-btn punch-in";
+    setStatus("", t("notClockedIn"));
+    single.hidden = false;
+    times.hidden = true;
+    timeline.hidden = true;
+    $("askQuestion").textContent = t("arrivedQ");
+    $("askSub").textContent = t("arrivedSub");
+    $("punchText").textContent = t("punchIn");
     btn.disabled = false;
-    elapsed.style.display = "none";
   }
 
   const line = $("ongoingLine");
   if (open) {
     const start = floorHHMM(open.clockIn);
-    const openDate = parseDateKey(open.date);
-    const prefix = open.date === dateKey(now) ? "" : `${formatDayDate(openDate)} `;
+    const prefix = open.date === dateKey(now) ? "" : `${formatDayDate(parseDateKey(open.date))} `;
     line.hidden = false;
-    if (lang === "zh") {
-      line.innerHTML = "";
-      line.append(
-        document.createTextNode(`${prefix}${start} ${t("startedAt")}，${t("elapsed")} `),
-      );
-      const span = document.createElement("span");
-      span.id = "elapsedValue";
-      line.append(span);
-      line.append(document.createTextNode(unit()));
-    } else {
-      line.innerHTML = "";
-      line.append(document.createTextNode(`${t("startedAt")} ${prefix}${start} · ${t("elapsed")} `));
-      const span = document.createElement("span");
-      span.id = "elapsedValue";
-      line.append(span);
-      line.append(document.createTextNode(unit()));
-    }
+    line.textContent =
+      lang === "zh"
+        ? `${prefix}${start} ${t("startedAt")} · ${t("elapsed")} `
+        : `${t("startedAt")} ${prefix}${start} · ${t("elapsed")} `;
+    const span = document.createElement("span");
+    span.id = "elapsedValue";
+    line.append(span);
+    line.append(document.createTextNode(unit()));
   } else {
     line.hidden = true;
     line.innerHTML = "";
   }
+  tick();
+}
+
+/** Timeline fill + elapsed pill position for the open shift. */
+function updateTimeline(now) {
+  const open = openShift();
+  if (!open) return;
+  const secs = openElapsedSeconds(now);
+  if (secs === null) return;
+  $("elapsedPill").textContent = formatElapsed(secs);
+  const targetSecs = (doc.settings.target || 8.1) * 3600;
+  const pct = Math.min(1, secs / targetSecs);
+  $("timelineFill").style.width = `calc(${(pct * 100).toFixed(1)}% - ${(pct * 12).toFixed(1)}px)`;
+  $("elapsedPill").style.left = `calc(6px + ${(pct * 100).toFixed(1)}% - ${(pct * 12).toFixed(1)}px)`;
+  $("timelineEnd").classList.toggle("reached", pct >= 1);
+}
+
+/** Minutes worked in [start,end] date range; open shift counts elapsed so far. */
+function rangeWorkedMinutes(start, end) {
+  let mins = 0;
+  for (const day of doc.days) {
+    const d = parseDateKey(day.date);
+    if (d < start || d > end) continue;
+    if (day.clockOut) {
+      const dur = durationMinutes(day.clockIn, day.clockOut);
+      if (dur !== null) mins += dur;
+    } else {
+      const secs = openElapsedSeconds(new Date());
+      if (secs !== null && day === openShift()) mins += Math.floor(secs / 60);
+    }
+  }
+  return mins;
+}
+
+/** Consecutive attended workdays ending today (or yesterday if today pending). */
+function attendanceStreak() {
+  const attended = new Set(doc.days.map((d) => d.date));
+  const d = new Date();
+  if (!attended.has(dateKey(d))) d.setDate(d.getDate() - 1);
+  let streak = 0;
+  while (true) {
+    const dow = d.getDay();
+    if (dow !== 0 && dow !== 6) {
+      if (!attended.has(dateKey(d))) break;
+      streak += 1;
+    }
+    d.setDate(d.getDate() - 1);
+    if (streak > 366) break;
+  }
+  return streak;
+}
+
+let giantShown = null;
+function animateGiant(target) {
+  const el = $("giantDays");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || giantShown === target) {
+    el.textContent = String(target);
+    giantShown = target;
+    return;
+  }
+  const from = giantShown ?? 0;
+  giantShown = target;
+  const t0 = performance.now();
+  const step = (ts) => {
+    const p = Math.min(1, (ts - t0) / 550);
+    el.textContent = String(Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function renderStats() {
@@ -279,7 +393,32 @@ function renderStats() {
   $("monthAvgValue").textContent =
     stats.completedDays > 0 ? (stats.completedHours / stats.completedDays).toFixed(1) : "0.0";
   $("monthAvgUnit").textContent = unit();
-  $("attendedValue").textContent = `${stats.completedDays} ${t("daysUnit")}`;
+  $("attendedValue").textContent = `${t("attendedDays")} ${stats.completedDays} ${t("daysUnit")}`;
+
+  // Giant month numeral + pastel tiles (display derivations only).
+  $("giantLabel").textContent = `${monthLabel(now)} · ${t("monthAttended")}`;
+  animateGiant(stats.completedDays);
+
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayMins = rangeWorkedMinutes(todayStart, todayStart);
+  $("tileToday").textContent = hoursDecimal(todayMins).toFixed(1);
+  const open = openShift();
+  const today = todayRecord();
+  $("tileTodaySub").textContent = open
+    ? t("inProgress")
+    : today && today.clockOut
+      ? t("doneToday")
+      : t("notClockedIn");
+
+  const dow = (now.getDay() + 6) % 7;
+  const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow);
+  const weekEnd = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6);
+  $("tileWeek").textContent = hoursDecimal(rangeWorkedMinutes(weekStart, weekEnd)).toFixed(1);
+  $("tileWeekSub").textContent = t("thisWeek");
+
+  const streak = attendanceStreak();
+  $("tileStreak").textContent = String(streak);
+  $("tileStreakSub").textContent = streak >= 3 ? t("keepGoing") : t("restWell");
 }
 
 function remainingInfo() {
@@ -393,23 +532,6 @@ function renderHistory() {
   for (const day of sorted) list.append(dayCard(day));
 }
 
-/** Today's completed record on the punch tab (hidden until today is done). */
-function renderTodayRecord() {
-  const card = $("todayRecordCard");
-  const today = todayRecord();
-  if (!today || !today.clockOut) {
-    card.hidden = true;
-    return;
-  }
-  const date = parseDateKey(today.date);
-  $("todayRecordDate").textContent = formatDayDate(date);
-  const dur = durationMinutes(today.clockIn, today.clockOut);
-  $("todayRecordHours").textContent = dur === null ? "—" : hoursText(dur);
-  $("todayRecordTimes").textContent =
-    `${floorHHMM(today.clockIn) ?? today.clockIn} – ${floorHHMM(today.clockOut) ?? today.clockOut}`;
-  card.hidden = false;
-}
-
 /** Bar chart of daily hours for the selected range; weekends show as 0. */
 function renderChart() {
   const { start, end } = rangeDays();
@@ -454,7 +576,7 @@ function renderChart() {
     const area = document.createElement("div");
     area.className = "chart-bar-area";
     const bar = document.createElement("div");
-    bar.className = "chart-bar" + (hours === null ? " empty" : "");
+    bar.className = "chart-bar" + (hours === null ? " empty" : " recorded");
     if (key === today) bar.classList.add("today");
     if (key === selectedChartDate) bar.classList.add("selected");
     bar.style.height =
@@ -463,7 +585,10 @@ function renderChart() {
     const label = document.createElement("div");
     label.className = "chart-label" + (key === today ? " today" : "");
     label.textContent = String(dt.getDate());
-    col.append(area, label);
+    const dot = document.createElement("div");
+    dot.className = "chart-dot";
+    if (rec) dot.append(document.createElement("i"));
+    col.append(area, dot, label);
     bars.append(col);
     if (key === selectedChartDate) selColEl = col;
   }
@@ -515,7 +640,6 @@ function renderChart() {
 function renderAll() {
   lastRenderedDate = dateKey(new Date());
   renderPunch();
-  renderTodayRecord();
   renderStats();
   renderForecast();
   renderHistoryTab();
@@ -543,14 +667,6 @@ function openElapsedSeconds(now) {
   return Math.max(0, Math.floor((now - start) / 1000));
 }
 
-/** Refresh the elapsed timer inside the punch button. */
-function updateElapsedTime(now) {
-  const el = $("elapsedTime");
-  if (!el || el.style.display === "none") return;
-  const secs = openElapsedSeconds(now);
-  if (secs !== null) el.textContent = formatElapsed(secs);
-}
-
 // ---------------------------------------------------------------------------
 // Ticking clock (every second) — updates only the clock + elapsed value.
 // ---------------------------------------------------------------------------
@@ -558,18 +674,20 @@ function updateElapsedTime(now) {
 function tick() {
   const now = new Date();
   const clock = $("liveClock");
-  if (clock) {
-    clock.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+  if (clock && !$("heroSingle").hidden) {
+    const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    clock.innerHTML =
+      `${hhmm}<span class="secs">:${pad2(now.getSeconds())}</span>` +
+      `<span class="ampm">${ampm(hhmm)}</span>`;
   }
-  updateElapsedTime(now);
+  updateTimeline(now);
   const elapsed = $("elapsedValue");
   const open = openShift();
   if (elapsed && open) {
-    const startMins = parseHHMM(floorHHMM(open.clockIn));
-    const start = parseDateKey(open.date);
-    start.setHours(Math.floor(startMins / 60), startMins % 60, 0, 0);
-    const mins = Math.max(0, Math.floor((now - start) / 60000));
-    elapsed.textContent = hoursDecimal(mins).toFixed(1);
+    const secs = openElapsedSeconds(now);
+    if (secs !== null) elapsed.textContent = hoursDecimal(Math.floor(secs / 60)).toFixed(1);
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    $("tileToday").textContent = hoursDecimal(rangeWorkedMinutes(todayStart, todayStart)).toFixed(1);
   }
   if (dateKey(now) !== lastRenderedDate) renderAll(); // rolled past midnight
 }
@@ -591,6 +709,10 @@ async function onPunch() {
   }
   await saveDoc(doc);
   renderAll();
+  const pill = $("statusPill");
+  pill.classList.remove("pop");
+  void pill.offsetWidth; // restart animation
+  pill.classList.add("pop");
 }
 
 // ---------------------------------------------------------------------------
@@ -745,6 +867,7 @@ function showToast(msg) {
 
 function wireEvents() {
   $("punchBtn").addEventListener("click", onPunch);
+  $("manualBtn").addEventListener("click", () => openDayDialog(null));
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => goTab(btn.dataset.tab));
   });
