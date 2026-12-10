@@ -1,72 +1,74 @@
 // sw.js — offline support for the clock-in PWA.
 //
-// Install precaches the app shell (same-origin files only); every same-origin
-// GET is then served from the cache and refreshed in the background
-// (stale-while-revalidate). No external requests are made.
+// Force-update release v1.7.8: a broken v1.7.6 shell got stuck in some
+// home-screen PWA caches. This worker skips waiting immediately, deletes
+// every older cache on activate, claims clients, and reloads open windows
+// once so the stale shell is kicked out as soon as the update is seen.
 //
-// Bump CACHE_NAME on every release that changes shipped files.
+// Navigations and app JS/CSS are network-first (cache = offline fallback),
+// so a new release never mixes with stale files. Bump CACHE_NAME and the
+// ?v= asset queries in index.html/ui.js on every release.
 
-const CACHE_NAME = "clock-in-v20";
+const CACHE_NAME = "clock-in-v21";
+const V = "1.7.8";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/icons/icon.svg",
-  "./src/styles/base.css",
-  "./src/styles/app.css",
-  "./src/styles/components.css",
-  "./src/js/domain.js",
-  "./src/js/state.js",
-  "./src/js/i18n.js",
-  "./src/js/ui.js",
+  `./src/styles/base.css?v=${V}`,
+  `./src/styles/app.css?v=${V}`,
+  `./src/styles/components.css?v=${V}`,
+  `./src/js/domain.js?v=${V}`,
+  `./src/js/state.js?v=${V}`,
+  `./src/js/i18n.js?v=${V}`,
+  `./src/js/ui.js?v=${V}`,
 ];
 
 self.addEventListener("install", (event) => {
+  // Take over immediately; do not wait for old clients to close.
+  self.skipWaiting();
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" }))))
-      .then(() => self.skipWaiting()),
+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" })))),
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)));
+      await self.clients.claim();
+      // Reload open windows once so a stuck old shell is replaced now,
+      // not on some later launch. Only fires on this worker's activation.
+      const windows = await self.clients.matchAll({ type: "window" });
+      await Promise.all(windows.map((client) => client.navigate(client.url).catch(() => null)));
+    })(),
   );
 });
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(staleWhileRevalidate(event, request));
+  event.respondWith(networkFirst(request));
 });
 
-async function staleWhileRevalidate(event, request) {
+async function networkFirst(request) {
   const cache = await caches.open(CACHE_NAME);
-  // Every navigation is the single-page app shell.
   const key = request.mode === "navigate" ? "./index.html" : request;
-  const cached = await cache.match(key, { ignoreSearch: request.mode === "navigate" });
-  // Navigations are network-first so a new release never mixes with a
-  // stale cached shell; cache is only the offline fallback.
-  if (request.mode === "navigate") {
-    const fresh = await fetch(request.url, { cache: "no-cache" }).catch(() => null);
-    if (fresh && fresh.ok) { cache.put(key, fresh.clone()); return fresh; }
+  try {
+    const fresh = await fetch(request.url, { cache: "no-cache" });
+    if (fresh && fresh.ok) {
+      cache.put(key, fresh.clone());
+      return fresh;
+    }
+    throw new Error(`HTTP ${fresh && fresh.status}`);
+  } catch (err) {
+    const cached = await cache.match(key, { ignoreSearch: true });
     if (cached) return cached;
+    return new Response("Offline", { status: 503, statusText: "Offline" });
   }
-  const network = fetch(request.url, { cache: "no-cache" })
-    .then((response) => {
-      if (response.ok && response.type === "basic") cache.put(key, response.clone());
-      return response;
-    })
-    .catch(() => null);
-  if (cached) {
-    event.waitUntil(network);
-    return cached;
-  }
-  return (await network) ?? new Response("Offline", { status: 503, statusText: "Offline" });
 }

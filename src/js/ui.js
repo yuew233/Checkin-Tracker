@@ -11,9 +11,9 @@ import {
   autoRemainingDays,
   monthStats,
   forecastRequired,
-} from "./domain.js";
-import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js";
-import { getStrings } from "./i18n.js";
+} from "./domain.js?v=1.7.8";
+import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.7.8";
+import { getStrings } from "./i18n.js?v=1.7.8";
 
 let doc = null;
 let lang = "zh";
@@ -890,7 +890,8 @@ async function init() {
   tick();
   if ("serviceWorker" in navigator) {
     try {
-      await navigator.serviceWorker.register("./sw.js");
+      const reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+      await reg.update();
     } catch (err) {
       // Offline support unavailable (e.g. plain file://); app still works.
     }

@@ -9,15 +9,29 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
-  <link rel="stylesheet" href="./src/styles/base.css">
-  <link rel="stylesheet" href="./src/styles/app.css">
-  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/base.css?v=1.7.8">
+  <link rel="stylesheet" href="./src/styles/app.css?v=1.7.8">
+  <link rel="stylesheet" href="./src/styles/components.css?v=1.7.8">
   <script>
     // Apply the remembered language before first paint to avoid a flash.
     try {
       var __lang = localStorage.getItem("clock-in-lang");
       if (__lang === "en") document.documentElement.lang = "en";
     } catch (e) {}
+  </script>
+  <script>
+    // Register/update the service worker as early as possible (even if the
+    // app bundle fails) and reload once when a new worker takes control,
+    // so a stale cached shell can never stick around.
+    if ("serviceWorker" in navigator) {
+      var __reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (__reloaded) return; __reloaded = true; location.reload();
+      });
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+        .then(function (reg) { return reg.update(); })
+        .catch(function () {});
+    }
   </script>
 </head>
 <body>
@@ -161,7 +175,7 @@
         <p class="hint" data-i18n="dataNote">数据只保存在这台设备上，不上传。清除浏览器数据会删掉记录，请定期导出备份。</p>
       </div>
 
-      <footer class="foot">v1.7.7</footer>
+      <footer class="foot">v1.7.8</footer>
     </section>
   </main>
 
@@ -209,6 +223,6 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script type="module" src="./src/js/ui.js"></script>
+  <script type="module" src="./src/js/ui.js?v=1.7.8"></script>
 </body>
 </html>
