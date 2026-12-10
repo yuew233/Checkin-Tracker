@@ -1,26 +1,30 @@
-/* base.css — v1.6.0 tokens. Apple-style foundation (SF hierarchy, frosted
-   surfaces, precise spacing) warmed up: cream paper, navy ink, mustard. */
+/* base.css — v1.7.0 tokens. Dark frosted glass (finesse-ui): navy-tinted
+   neutrals (never pure black), low-saturation aurora glows, mustard as the
+   single accent, translucent hairlines, tinted shadows. */
+/* finesse · register=h5+product · design-language=apple · apple-mode=spatial */
 
 :root {
-  --page-bg: #f6f1e4;
-  --card-bg: #fffef9;
-  --border: #e7dfcd;
-  --hairline: rgba(29, 43, 74, 0.09);
-  --text: #1d2b4a;
-  --muted: #66758c;
-  --navy: #1d2b4a;
-  --navy-soft: #e9edf5;
+  color-scheme: dark;
+  --page-bg: #0c1424;
+  --card-bg: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.14);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --text: #eef2f8;
+  --muted: #a3b0c4;
+  --navy: #f2f5fa;
+  --navy-soft: rgba(255, 255, 255, 0.1);
   --mustard: #efc33f;
-  --mustard-pale: #fbe7a1;
-  --mint: #e1efe6;
-  --mint-ink: #1e7d4f;
-  --lavender: #e6e8f6;
-  --peach: #f8e7d2;
-  --red: #d84a4a;
-  --green: #1e7d4f;
-  --accent: #1d2b4a;
+  --mustard-pale: rgba(239, 195, 63, 0.16);
+  --mint: rgba(94, 199, 150, 0.14);
+  --mint-ink: #6fd3a1;
+  --lavender: rgba(150, 160, 230, 0.14);
+  --peach: rgba(238, 178, 128, 0.14);
+  --red: #f08a8a;
+  --green: #6fd3a1;
+  --accent: #efc33f;
   --radius: 24px;
-  --shadow: 0 10px 32px rgba(29, 43, 74, 0.08), 0 2px 8px rgba(29, 43, 74, 0.05);
+  --shadow: 0 14px 36px rgba(2, 6, 16, 0.45), 0 2px 10px rgba(2, 6, 16, 0.35);
+  --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02) 42%, rgba(255,255,255,0) 65%);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
@@ -36,20 +40,32 @@ body {
   line-height: 1.45;
   letter-spacing: -0.01em;
   background-color: var(--page-bg);
-  /* Whisper of topographic contour lines over the cream. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%231d2b4a' stroke-opacity='0.055' stroke-width='1.2'%3E%3Cpath d='M-20 70 C60 30 120 110 200 80 S330 40 390 80'/%3E%3Cpath d='M-20 110 C60 70 120 150 200 120 S330 80 390 120'/%3E%3Cpath d='M-20 150 C60 110 120 190 200 160 S330 120 390 160'/%3E%3Cpath d='M-20 230 C70 190 140 270 220 240 S340 200 390 240'/%3E%3Cpath d='M-20 270 C70 230 140 310 220 280 S340 240 390 280'/%3E%3Cpath d='M-20 310 C70 270 140 350 220 320 S340 280 390 320'/%3E%3C/g%3E%3C/svg%3E");
+  /* Low-saturation aurora glows over navy: peach, blue, violet. */
+  background-image:
+    radial-gradient(560px 380px at 12% -6%, rgba(238, 168, 140, 0.20), transparent 65%),
+    radial-gradient(620px 420px at 92% 4%, rgba(84, 130, 220, 0.24), transparent 65%),
+    radial-gradient(680px 460px at 50% 108%, rgba(128, 104, 210, 0.20), transparent 65%),
+    linear-gradient(180deg, #101b30 0%, #0c1424 55%, #0a1120 100%);
   background-attachment: fixed;
 }
 
 h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
 button { font-family: inherit; font-size: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 input, select, textarea { font-family: inherit; font-size: inherit; }
-a { color: var(--navy); }
+a { color: var(--mustard); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .card, .tile, .day-card, .topbar, .tabbar, dialog {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background-color: #16213a !important;
   }
 }
