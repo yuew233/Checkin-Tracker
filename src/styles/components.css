@@ -1,5 +1,5 @@
 /* components.css — v1.7.1 dark frosted glass. Hero timeline, conversational check-in card,
-   pastel stat tiles, giant month numeral, chart, dialog, toast. */
+   focus card, chart, dialog, toast. */
 
 /* Language toggle */
 .lang-toggle {
@@ -53,7 +53,7 @@
   display: block; color: var(--muted); font-size: 10.5px; font-weight: 600; margin-bottom: 2px;
 }
 .hero-clock {
-  font-size: 33.5px; font-weight: 800; line-height: 1.02; color: var(--navy);
+  font-size: 38px; font-weight: 800; line-height: 1.02; color: var(--navy);
   font-variant-numeric: tabular-nums; letter-spacing: -0.03em; white-space: nowrap;
 }
 .hero-clock .ampm { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
@@ -137,38 +137,18 @@
 }
 .pill-btn:disabled { opacity: 0.45; box-shadow: none; }
 
-/* ---------- Pastel stat tiles ---------- */
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.tile {
-  border-radius: 20px; padding: 14px 14px 12px; min-width: 0;
-  border: 0.5px solid var(--hairline);
-  background-image: var(--glass-sheen);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6) brightness(1.06);
-  backdrop-filter: blur(22px) saturate(1.6) brightness(1.06);
-  box-shadow: 0 14px 32px rgba(2,6,16,0.40), inset 0 1px 0 rgba(255,255,255,0.20);
+/* ---------- Focus card: month avg + needed/day ---------- */
+.focus-card { padding: 20px 22px 16px; }
+.focus-grid { display: flex; align-items: flex-start; gap: 18px; }
+.focus-main { flex: 1; min-width: 0; }
+.focus-main.right { text-align: right; border-left: 0.5px solid var(--hairline); padding-left: 18px; }
+.focus-main .stat-label { display: block; margin-bottom: 2px; }
+.focus-main.right .stat-label { justify-content: flex-end; }
+.focus-card .big-number { font-size: 32px; line-height: 1.1; }
+.remaining-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--hairline);
 }
-.tile.mint { background-color: var(--mint); }
-.tile.lavender { background-color: var(--lavender); }
-.tile.peach { background-color: var(--peach); }
-.tile .tile-label { color: var(--muted); font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile .tile-value {
-  font-size: 19.5px; font-weight: 800; color: var(--navy); line-height: 1.15;
-  font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap;
-}
-.tile .tile-value .unit { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 2px; }
-.tile .tile-sub { color: var(--muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-/* ---------- Giant month card ---------- */
-.month-card { display: flex; align-items: center; gap: 18px; }
-.giant-wrap { flex-shrink: 0; }
-.giant-label { color: var(--muted); font-size: 11px; font-weight: 700; }
-.giant-num {
-  font-size: 51px; font-weight: 800; line-height: 1.02; color: var(--navy);
-  font-variant-numeric: tabular-nums; letter-spacing: -0.04em;
-}
-.giant-num .unit { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
-.month-side { flex: 1; min-width: 0; border-left: 0.5px solid var(--hairline); padding-left: 18px; }
-.month-side .stat-label { display: block; margin-bottom: 2px; }
 
 /* Section icons + labels */
 .icon-label { display: inline-flex; align-items: center; gap: 6px; }
@@ -183,12 +163,7 @@
 .big-number .unit { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 2px; }
 .attended { color: var(--muted); font-size: 11px; margin-top: 2px; }
 
-/* Forecast */
-.forecast-grid { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.forecast-main .stat-label { display: block; margin-bottom: 2px; }
-.completed-avg { color: var(--muted); font-size: 11px; margin-top: 4px; }
-.remaining-box { text-align: right; flex-shrink: 0; }
-.remaining-box .stat-label { display: block; margin-bottom: 6px; }
+/* Remaining-days stepper */
 .remaining-controls { display: inline-flex; align-items: center; gap: 8px; }
 .step-btn {
   width: 30px; height: 30px; border-radius: 50%;
@@ -208,10 +183,10 @@
   font-size: 14.5px; font-weight: 700; color: var(--navy);
   text-align: center; padding: 2px;
 }
-.remaining-auto-note { color: var(--muted); font-size: 10px; margin-top: 3px; }
+.remaining-auto-note { color: var(--muted); font-size: 10px; }
 .restore-btn {
   border: 0; background: transparent; color: var(--navy);
-  font-size: 11px; font-weight: 600; text-decoration: underline; padding: 2px 0 0;
+  font-size: 11px; font-weight: 600; text-decoration: underline; padding: 2px 0;
 }
 
 /* Range segmented control — iOS style */

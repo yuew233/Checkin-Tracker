@@ -6,7 +6,7 @@
 //
 // Bump CACHE_NAME on every release that changes shipped files.
 
-const CACHE_NAME = "clock-in-v18";
+const CACHE_NAME = "clock-in-v19";
 
 const APP_SHELL = [
   "./",

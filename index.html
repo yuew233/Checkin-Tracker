@@ -73,47 +73,25 @@
         </div>
       </div>
 
-      <div class="tiles">
-        <div class="tile mint">
-          <div class="tile-label" data-i18n="todayHours">今日</div>
-          <div class="tile-value"><span id="tileToday">0.0</span><span class="unit" data-i18n="hoursUnit">小时</span></div>
-        </div>
-        <div class="tile lavender">
-          <div class="tile-label" data-i18n="weekTotal">本周</div>
-          <div class="tile-value"><span id="tileWeek">0.0</span><span class="unit" data-i18n="hoursUnit">小时</span></div>
-        </div>
-        <div class="tile peach">
-          <div class="tile-label" data-i18n="streak">连续</div>
-          <div class="tile-value"><span id="tileStreak">0</span><span class="unit" data-i18n="daysUnit">天</span></div>
-        </div>
-      </div>
-
-      <div class="card month-card">
-        <div class="giant-wrap">
-          <div class="giant-label" id="giantLabel"></div>
-          <div class="giant-num"><span id="giantDays">0</span><span class="unit" data-i18n="daysUnit">天</span></div>
-        </div>
-        <div class="month-side">
-          <span class="stat-label" id="monthLabel"></span>
-          <span class="big-number"><span id="monthAvgValue">0.0</span><span class="unit" id="monthAvgUnit"></span></span>
-        </div>
-      </div>
-
-      <div class="card forecast-card" id="forecastCard">
-        <div class="forecast-grid">
-          <div class="forecast-main">
+      <div class="card focus-card">
+        <div class="focus-grid">
+          <div class="focus-main">
+            <span class="stat-label" id="monthLabel"></span>
+            <span class="big-number"><span id="monthAvgValue">0.0</span><span class="unit" id="monthAvgUnit"></span></span>
+          </div>
+          <div class="focus-main right">
             <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-i18n="forecastLabel">每日需</span></span>
             <span class="big-number"><span id="forecastValue">—</span><span class="unit" id="forecastUnit"></span></span>
           </div>
-          <div class="remaining-box">
-            <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="remainingDays">剩余</span></span>
-            <div class="remaining-controls">
-              <button id="remainingMinus" class="step-btn" type="button" aria-label="−">−</button>
-              <button id="remainingValue" class="remaining-value" type="button">0</button>
-              <input id="remainingInput" class="remaining-input" type="number" min="0" max="31" hidden>
-              <button id="remainingPlus" class="step-btn" type="button" aria-label="+">+</button>
-            </div>
-            <div class="remaining-auto-note" id="remainingAutoNote"></div>
+        </div>
+        <div class="remaining-row">
+          <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="remainingDays">剩余</span></span>
+          <div class="remaining-controls">
+            <button id="remainingMinus" class="step-btn" type="button" aria-label="−">−</button>
+            <button id="remainingValue" class="remaining-value" type="button">0</button>
+            <input id="remainingInput" class="remaining-input" type="number" min="0" max="31" hidden>
+            <button id="remainingPlus" class="step-btn" type="button" aria-label="+">+</button>
+            <span class="remaining-auto-note" id="remainingAutoNote"></span>
             <button id="restoreAutoBtn" class="restore-btn" type="button" data-i18n="restoreAuto" hidden>自动</button>
           </div>
         </div>
@@ -183,7 +161,7 @@
         <p class="hint" data-i18n="dataNote">数据只保存在这台设备上，不上传。清除浏览器数据会删掉记录，请定期导出备份。</p>
       </div>
 
-      <footer class="foot">v1.7.5</footer>
+      <footer class="foot">v1.7.6</footer>
     </section>
   </main>
 

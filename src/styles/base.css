@@ -91,7 +91,7 @@ a { color: var(--mustard); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .card, .tile, .day-card, .topbar, .tabbar, dialog {
+  .card, .day-card, .topbar, .tabbar, dialog {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background-color: #16213a !important;
