@@ -40,12 +40,11 @@
           <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText"></span></span>
         </div>
         <div class="hero-single" id="heroSingle">
-          <span class="t-label" id="heroSingleLabel" style="display:block;color:var(--muted);font-size:10.5px;font-weight:600"></span>
           <div class="hero-clock" id="liveClock">--:--</div>
         </div>
         <div class="hero-times" id="heroTimes" hidden>
           <div class="hero-time">
-            <span class="t-label" data-i18n="clockIn">上班时间</span>
+            <span class="t-label" data-i18n="clockIn">上班</span>
             <div class="hero-clock" id="heroInTime">--:--</div>
           </div>
           <div class="hero-time right">
@@ -60,35 +59,30 @@
           <div class="node end" id="timelineEnd"></div>
           <div class="elapsed-pill" id="elapsedPill">0:00:00</div>
         </div>
-        <div class="ongoing-line" id="ongoingLine" hidden></div>
       </div>
 
       <div class="card ask-card" id="askCard">
         <div class="ask-q">
           <div class="q-main" id="askQuestion"></div>
-          <div class="q-sub" id="askSub"></div>
         </div>
         <div class="ask-actions">
           <button id="punchBtn" class="pill-btn primary" type="button"><span id="punchText"></span></button>
-          <button id="manualBtn" class="pill-btn ghost" type="button" data-i18n="manualAdd">手动补录</button>
+          <button id="manualBtn" class="pill-btn ghost" type="button" data-i18n="manualAdd">补录</button>
         </div>
       </div>
 
       <div class="tiles">
         <div class="tile mint">
-          <div class="tile-label" data-i18n="todayHours">今日工时</div>
+          <div class="tile-label" data-i18n="todayHours">今日</div>
           <div class="tile-value"><span id="tileToday">0.0</span><span class="unit" data-i18n="hoursUnit">小时</span></div>
-          <div class="tile-sub" id="tileTodaySub"></div>
         </div>
         <div class="tile lavender">
-          <div class="tile-label" data-i18n="weekTotal">本周累计</div>
+          <div class="tile-label" data-i18n="weekTotal">本周</div>
           <div class="tile-value"><span id="tileWeek">0.0</span><span class="unit" data-i18n="hoursUnit">小时</span></div>
-          <div class="tile-sub" id="tileWeekSub"></div>
         </div>
         <div class="tile peach">
-          <div class="tile-label" data-i18n="streak">连续出勤</div>
+          <div class="tile-label" data-i18n="streak">连续</div>
           <div class="tile-value"><span id="tileStreak">0</span><span class="unit" data-i18n="daysUnit">天</span></div>
-          <div class="tile-sub" id="tileStreakSub"></div>
         </div>
       </div>
 
@@ -100,19 +94,17 @@
         <div class="month-side">
           <span class="stat-label" id="monthLabel"></span>
           <span class="big-number"><span id="monthAvgValue">0.0</span><span class="unit" id="monthAvgUnit"></span></span>
-          <div class="attended" id="attendedValue"></div>
         </div>
       </div>
 
       <div class="card forecast-card" id="forecastCard">
         <div class="forecast-grid">
           <div class="forecast-main">
-            <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-i18n="forecastLabel">接下来每日平均</span></span>
+            <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-i18n="forecastLabel">每日需</span></span>
             <span class="big-number"><span id="forecastValue">—</span><span class="unit" id="forecastUnit"></span></span>
-            <div class="completed-avg" id="completedAvgValue"></div>
           </div>
           <div class="remaining-box">
-            <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="remainingDays">剩余上班天数</span></span>
+            <span class="stat-label icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="remainingDays">剩余</span></span>
             <div class="remaining-controls">
               <button id="remainingMinus" class="step-btn" type="button" aria-label="−">−</button>
               <button id="remainingValue" class="remaining-value" type="button">0</button>
@@ -120,7 +112,7 @@
               <button id="remainingPlus" class="step-btn" type="button" aria-label="+">+</button>
             </div>
             <div class="remaining-auto-note" id="remainingAutoNote"></div>
-            <button id="restoreAutoBtn" class="restore-btn" type="button" data-i18n="restoreAuto" hidden>恢复自动</button>
+            <button id="restoreAutoBtn" class="restore-btn" type="button" data-i18n="restoreAuto" hidden>自动</button>
           </div>
         </div>
       </div>
@@ -141,7 +133,7 @@
           <input id="monthPicker" type="month" aria-label="选择月份">
         </span>
         <button id="monthNext" class="step-btn" type="button" aria-label="›">›</button>
-        <button id="backToCurrentBtn" class="mini-btn" type="button" data-i18n="backToCurrentMonth" hidden>回到本月</button>
+        <button id="backToCurrentBtn" class="mini-btn" type="button" data-i18n="backToCurrentMonth" hidden>本月</button>
       </div>
 
       <div class="card chart-card">
@@ -160,8 +152,8 @@
 
       <div class="history-section">
         <div class="section-head">
-          <span class="icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h2 data-i18n="history">历史记录</h2></span>
-          <button id="addDayBtn" class="mini-btn" type="button" data-i18n="addDay">补录一天</button>
+          <span class="icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h2 data-i18n="history">记录</h2></span>
+          <button id="addDayBtn" class="mini-btn" type="button" data-i18n="addDay">补录</button>
         </div>
         <div id="historyList" style="margin-top: 8px;"></div>
       </div>
@@ -171,11 +163,10 @@
     <section class="tab-view" id="view-settings" aria-label="settings">
       <div class="card backup-card">
         <div class="backup-actions">
-          <button id="exportBtn" class="action-btn" type="button"><span class="btn-inner"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span data-i18n="exportBtn">导出备份</span></span></button>
-          <button id="importBtn" class="action-btn secondary" type="button"><span class="btn-inner"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span data-i18n="importBtn">导入备份</span></span></button>
+          <button id="exportBtn" class="action-btn" type="button"><span class="btn-inner"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span data-i18n="exportBtn">导出</span></span></button>
+          <button id="importBtn" class="action-btn secondary" type="button"><span class="btn-inner"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg><span data-i18n="importBtn">导入</span></span></button>
           <input type="file" id="importFile" accept=".json,application/json" hidden>
         </div>
-        <p class="hint" data-i18n="exportHint">数据只保存在这台设备上，记得定期导出备份。</p>
       </div>
 
       <div class="card settings-card">
@@ -186,10 +177,9 @@
             <button id="langEn" type="button">EN</button>
           </div>
         </div>
-        <p class="hint" data-i18n="localOnlyNote">数据只保存在这台设备上，不会上传到任何服务器。建议定期导出备份。</p>
       </div>
 
-      <footer class="foot">Clock-in PWA · v1.7.2</footer>
+      <footer class="foot">v1.7.3</footer>
     </section>
   </main>
 
@@ -200,7 +190,7 @@
     </button>
     <button type="button" class="tab-btn" data-tab="history">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-5"/><path d="M12 20V8"/><path d="M17 20v-8"/></svg>
-      <span data-i18n="tabHistory">历史与趋势</span>
+      <span data-i18n="tabHistory">历史</span>
     </button>
     <button type="button" class="tab-btn" data-tab="settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -216,11 +206,11 @@
         <input id="fieldDate" type="date" required>
       </div>
       <div class="field">
-        <label for="fieldClockIn" data-i18n="clockIn">上班时间</label>
+        <label for="fieldClockIn" data-i18n="clockIn">上班</label>
         <input id="fieldClockIn" type="time" required>
       </div>
       <div class="field">
-        <label for="fieldClockOut" data-i18n="clockOut">下班时间</label>
+        <label for="fieldClockOut" data-i18n="clockOut">下班</label>
         <input id="fieldClockOut" type="time">
       </div>
       <div class="field">
