@@ -22,7 +22,13 @@
 </head>
 <body>
   <header class="topbar">
-    <h1 data-i18n="appTitle">上下班打卡</h1>
+    <span class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
+      <h1 data-i18n="appTitle">打卡</h1>
+    </span>
+    <button id="topSettingsBtn" class="topbar-btn" type="button" aria-label="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></svg>
+    </button>
   </header>
 
   <main>
@@ -183,7 +189,7 @@
         <p class="hint" data-i18n="localOnlyNote">数据只保存在这台设备上，不会上传到任何服务器。建议定期导出备份。</p>
       </div>
 
-      <footer class="foot">Clock-in PWA · v1.7.0</footer>
+      <footer class="foot">Clock-in PWA · v1.7.1</footer>
     </section>
   </main>
 

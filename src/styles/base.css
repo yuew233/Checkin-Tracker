@@ -1,4 +1,4 @@
-/* base.css — v1.7.0 tokens. Dark frosted glass (finesse-ui): navy-tinted
+/* base.css — v1.7.1 tokens. Dark frosted glass (finesse-ui): navy-tinted
    neutrals (never pure black), low-saturation aurora glows, mustard as the
    single accent, translucent hairlines, tinted shadows. */
 /* finesse · register=h5+product · design-language=apple · apple-mode=spatial */
@@ -6,25 +6,25 @@
 :root {
   color-scheme: dark;
   --page-bg: #0c1424;
-  --card-bg: rgba(255, 255, 255, 0.055);
-  --border: rgba(255, 255, 255, 0.14);
-  --hairline: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(255, 255, 255, 0.032);
+  --border: rgba(255, 255, 255, 0.20);
+  --hairline: rgba(255, 255, 255, 0.13);
   --text: #eef2f8;
   --muted: #a3b0c4;
   --navy: #f2f5fa;
   --navy-soft: rgba(255, 255, 255, 0.1);
   --mustard: #efc33f;
   --mustard-pale: rgba(239, 195, 63, 0.16);
-  --mint: rgba(94, 199, 150, 0.14);
+  --mint: rgba(94, 199, 150, 0.10);
   --mint-ink: #6fd3a1;
-  --lavender: rgba(150, 160, 230, 0.14);
-  --peach: rgba(238, 178, 128, 0.14);
+  --lavender: rgba(150, 160, 230, 0.10);
+  --peach: rgba(238, 178, 128, 0.10);
   --red: #f08a8a;
   --green: #6fd3a1;
   --accent: #efc33f;
   --radius: 24px;
-  --shadow: 0 14px 36px rgba(2, 6, 16, 0.45), 0 2px 10px rgba(2, 6, 16, 0.35);
-  --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02) 42%, rgba(255,255,255,0) 65%);
+  --shadow: 0 22px 48px rgba(2, 6, 16, 0.52), 0 4px 14px rgba(2, 6, 16, 0.38);
+  --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05) 38%, rgba(255,255,255,0) 62%), linear-gradient(315deg, rgba(255,255,255,0.07), rgba(255,255,255,0) 45%);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
@@ -39,14 +39,42 @@ body {
   font-size: 11.5px;
   line-height: 1.45;
   letter-spacing: -0.01em;
-  background-color: var(--page-bg);
-  /* Low-saturation aurora glows over navy: peach, blue, violet. */
+  background-color: #0a1120;
+  min-height: 100dvh;
+}
+
+/* Textured backdrop layer (the "background image" the glass refracts):
+   dense low-saturation aurora washes — peach, rose, violet, deep blue —
+   over a navy base, fixed so cards slide over changing colour. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(620px 460px at 8% -8%, rgba(244, 178, 138, 0.42), rgba(244, 178, 138, 0) 62%),
+    radial-gradient(540px 420px at 96% 2%, rgba(150, 118, 226, 0.40), rgba(150, 118, 226, 0) 64%),
+    radial-gradient(700px 520px at 88% 58%, rgba(64, 110, 205, 0.38), rgba(64, 110, 205, 0) 66%),
+    radial-gradient(640px 480px at 4% 82%, rgba(52, 150, 160, 0.30), rgba(52, 150, 160, 0) 64%),
+    radial-gradient(520px 380px at 52% 112%, rgba(226, 138, 160, 0.30), rgba(226, 138, 160, 0) 62%),
+    linear-gradient(122deg, rgba(255, 214, 170, 0.10) 0%, rgba(255,255,255,0) 34%, rgba(140, 160, 255, 0.08) 72%, rgba(255,255,255,0) 100%),
+    linear-gradient(180deg, #16223c 0%, #0d1628 46%, #0a1120 100%);
+}
+
+/* Film grain + vignette over the backdrop, under the glass. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
-    radial-gradient(560px 380px at 12% -6%, rgba(238, 168, 140, 0.20), transparent 65%),
-    radial-gradient(620px 420px at 92% 4%, rgba(84, 130, 220, 0.24), transparent 65%),
-    radial-gradient(680px 460px at 50% 108%, rgba(128, 104, 210, 0.20), transparent 65%),
-    linear-gradient(180deg, #101b30 0%, #0c1424 55%, #0a1120 100%);
-  background-attachment: fixed;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 38%, rgba(0,0,0,0) 52%, rgba(3, 6, 14, 0.55) 100%);
+  background-size: 180px 180px, cover;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
 }
 
 h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }

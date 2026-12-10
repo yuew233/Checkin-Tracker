@@ -2,7 +2,7 @@
 
 export const STRINGS = {
   zh: {
-    appTitle: "上下班打卡",
+    appTitle: "打卡",
     today: "今天",
     punchIn: "上班",
     punchOut: "下班",
@@ -70,7 +70,7 @@ export const STRINGS = {
     weekdaysShort: ["日", "一", "二", "三", "四", "五", "六"],
   },
   en: {
-    appTitle: "Clock In & Out",
+    appTitle: "Clock-in",
     today: "Today",
     punchIn: "Clock In",
     punchOut: "Clock Out",

@@ -880,6 +880,7 @@ function wireEvents() {
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => goTab(btn.dataset.tab));
   });
+  $("topSettingsBtn").addEventListener("click", () => goTab("settings"));
   window.addEventListener("hashchange", route);
   $("chartBars").addEventListener("click", (e) => {
     const col = e.target.closest ? e.target.closest(".chart-col") : null;
