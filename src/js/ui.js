@@ -11,9 +11,9 @@ import {
   autoRemainingDays,
   monthStats,
   forecastRequired,
-} from "./domain.js?v=1.7.8";
-import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.7.8";
-import { getStrings } from "./i18n.js?v=1.7.8";
+} from "./domain.js?v=1.7.9";
+import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.7.9";
+import { getStrings } from "./i18n.js?v=1.7.9";
 
 let doc = null;
 let lang = "zh";

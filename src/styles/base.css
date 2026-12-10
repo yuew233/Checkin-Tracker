@@ -53,10 +53,11 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
-  pointer-events: none;
+  pointer-events: none !important;
+  touch-action: none;
   background:
-    radial-gradient(620px 460px at 8% -8%, rgba(244, 178, 138, 0.42), rgba(244, 178, 138, 0) 62%),
-    radial-gradient(540px 420px at 96% 2%, rgba(150, 118, 226, 0.40), rgba(150, 118, 226, 0) 64%),
+    radial-gradient(520px 380px at -6% -16%, rgba(244, 178, 138, 0.24), rgba(244, 178, 138, 0) 60%),
+    radial-gradient(540px 420px at 96% 2%, rgba(150, 118, 226, 0.30), rgba(150, 118, 226, 0) 64%),
     radial-gradient(700px 520px at 88% 58%, rgba(64, 110, 205, 0.38), rgba(64, 110, 205, 0) 66%),
     radial-gradient(640px 480px at 4% 82%, rgba(52, 150, 160, 0.30), rgba(52, 150, 160, 0) 64%),
     radial-gradient(520px 380px at 52% 112%, rgba(226, 138, 160, 0.30), rgba(226, 138, 160, 0) 62%),
@@ -70,7 +71,8 @@ body::after {
   position: fixed;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
+  pointer-events: none !important;
+  touch-action: none;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
     radial-gradient(120% 90% at 50% 38%, rgba(0,0,0,0) 52%, rgba(3, 6, 14, 0.55) 100%);

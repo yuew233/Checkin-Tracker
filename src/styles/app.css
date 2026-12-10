@@ -9,15 +9,16 @@
 .scroll-edge {
   position: fixed;
   left: 0; right: 0;
-  z-index: 5;
-  pointer-events: none;
+  z-index: 0;
+  pointer-events: none !important;
+  touch-action: none;
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
   backdrop-filter: blur(16px) saturate(1.5);
 }
 .scroll-edge-top {
   top: 0;
   height: calc(104px + env(safe-area-inset-top, 0px));
-  background: linear-gradient(180deg, rgba(10, 17, 32, 0.72) 0%, rgba(10, 17, 32, 0.38) 46%, rgba(10, 17, 32, 0) 100%);
+  background: linear-gradient(180deg, rgba(10, 17, 32, 0.55) 0%, rgba(10, 17, 32, 0.24) 46%, rgba(10, 17, 32, 0) 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
 }
@@ -38,6 +39,7 @@
 }
 
 .topbar {
+  pointer-events: auto;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -71,6 +73,9 @@
 .topbar-btn svg { width: 19px; height: 19px; }
 
 main {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
   max-width: 560px;
   margin: 0 auto;
   padding: 14px 16px 116px;
@@ -95,6 +100,7 @@ main {
   transform: translateX(-50%);
   width: min(440px, calc(100vw - 28px));
   z-index: 20;
+  pointer-events: auto;
   display: flex;
   gap: 4px;
   padding: 6px;

@@ -319,6 +319,7 @@ dialog::backdrop { background: rgba(4, 8, 18, 0.55); -webkit-backdrop-filter: bl
 
 /* Toast */
 .toast {
+  pointer-events: none;
   position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%);
   background: rgba(240, 244, 250, 0.94); color: #16213a; border-radius: 999px;
   padding: 10px 20px; font-size: 10.5px; font-weight: 600;
