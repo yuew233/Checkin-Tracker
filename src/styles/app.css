@@ -1,4 +1,41 @@
-/* app.css — v1.7.1 layout: dark frosted glass, floating elastic capsule tab bar. */
+/* app.css — v1.7.5 layout: dark frosted glass, floating elastic capsule tab bar,
+   iOS-style scroll edge progressive blur. */
+
+/* Scroll edge effect: content sliding under the header / tab bar dissolves
+   into frosted glass instead of showing through raw. Progressive blur via
+   backdrop-filter + mask gradient (most blurred at the screen edge, fading
+   inward) over a same-tone colour wash. Above content, below header (z10)
+   and tab bar (z20); never intercepts touches. */
+.scroll-edge {
+  position: fixed;
+  left: 0; right: 0;
+  z-index: 5;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+.scroll-edge-top {
+  top: 0;
+  height: calc(104px + env(safe-area-inset-top, 0px));
+  background: linear-gradient(180deg, rgba(10, 17, 32, 0.72) 0%, rgba(10, 17, 32, 0.38) 46%, rgba(10, 17, 32, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
+}
+.scroll-edge-bottom {
+  bottom: 0;
+  height: calc(118px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(0deg, rgba(10, 17, 32, 0.78) 0%, rgba(10, 17, 32, 0.42) 46%, rgba(10, 17, 32, 0) 100%);
+  -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(0deg, #000 0%, #000 42%, transparent 100%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .scroll-edge {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .scroll-edge-top { background: linear-gradient(180deg, rgba(10,17,32,0.94) 0%, rgba(10,17,32,0.7) 46%, rgba(10,17,32,0) 100%); }
+  .scroll-edge-bottom { background: linear-gradient(0deg, rgba(10,17,32,0.94) 0%, rgba(10,17,32,0.7) 46%, rgba(10,17,32,0) 100%); }
+}
 
 .topbar {
   position: sticky;
