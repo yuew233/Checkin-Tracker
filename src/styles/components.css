@@ -144,7 +144,7 @@
 .focus-main.right { text-align: right; border-left: 0.5px solid var(--hairline); padding-left: 18px; }
 .focus-main .stat-label { display: block; margin-bottom: 2px; }
 .focus-main.right .stat-label { justify-content: flex-end; }
-.focus-card .big-number { font-size: 32px; line-height: 1.1; }
+.focus-card .big-number { display: block; font-size: 32px; line-height: 1.1; }
 .remaining-row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--hairline);

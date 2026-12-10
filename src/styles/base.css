@@ -3,6 +3,8 @@
    single accent, translucent hairlines, tinted shadows. */
 /* finesse · register=h5+product · design-language=apple · apple-mode=spatial */
 
+[hidden] { display: none !important; }
+
 :root {
   color-scheme: dark;
   --page-bg: #0c1424;
