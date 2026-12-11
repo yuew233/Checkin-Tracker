@@ -62,69 +62,6 @@
 .hero-single { margin-top: 14px; }
 
 
-/* Sky band: a small sun (moon at night) rides a hairline arc across the
-   hero card, positioned from the real local time by ui.js. Pure
-   decoration — never intercepts touches. Sky tint shifts with the hour
-   via --sky-* vars set from JS. */
-.sky {
-  position: relative; height: 84px; margin-top: 10px;
-  border-radius: 18px; overflow: hidden;
-  pointer-events: none !important; touch-action: none;
-  background:
-    radial-gradient(120% 130% at var(--sky-x, 50%) var(--sky-y, 40%),
-      var(--sky-glow, rgba(244, 196, 110, 0.20)), rgba(0,0,0,0) 62%),
-    linear-gradient(180deg, var(--sky-top, rgba(38, 58, 102, 0.35)) 0%,
-      var(--sky-bottom, rgba(244, 178, 138, 0.10)) 100%);
-  border: 0.5px solid rgba(255,255,255,0.08);
-  transition: background 2.4s ease;
-}
-.sky-arc { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sky-arc path {
-  fill: none; stroke: rgba(255,255,255,0.22); stroke-width: 1;
-  stroke-dasharray: 2.5 5; stroke-linecap: round; vector-effect: non-scaling-stroke;
-}
-.sky-horizon {
-  position: absolute; left: 10px; right: 10px; bottom: 5px; height: 1px;
-  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.28) 18%,
-    rgba(255,255,255,0.28) 82%, rgba(255,255,255,0));
-}
-.sky-star {
-  position: absolute; width: 2.5px; height: 2.5px; border-radius: 50%;
-  background: #e8eef7; opacity: var(--sky-stars, 0);
-  transition: opacity 2.4s ease;
-}
-.sky-body {
-  position: absolute; width: 0; height: 0;
-  left: 50%; top: 40%;
-  transition: left 2.4s cubic-bezier(0.22, 0.8, 0.24, 1),
-    top 2.4s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 1.6s ease;
-}
-.sky.no-anim .sky-body { transition: none; }
-.sky-halo {
-  position: absolute; left: 0; top: 0; width: 92px; height: 92px;
-  transform: translate(-50%, -50%); border-radius: 50%;
-  background: radial-gradient(circle, var(--sky-halo, rgba(244, 196, 110, 0.42)) 0%,
-    rgba(0,0,0,0) 68%);
-  transition: background 2.4s ease;
-}
-.sky-core {
-  position: absolute; left: 0; top: 0; width: 19px; height: 19px;
-  transform: translate(-50%, -50%); border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #fff6dd 0%, var(--sky-core, #f4c46e) 58%,
-    var(--sky-core-edge, #e89b4e) 100%);
-  box-shadow: 0 0 18px 4px var(--sky-halo, rgba(244, 196, 110, 0.42));
-  transition: background 2.4s ease, box-shadow 2.4s ease;
-}
-/* Night: the body becomes a pale crescent moon, halo cools down. */
-.sky.night .sky-core {
-  width: 16px; height: 16px;
-  background: radial-gradient(circle at 62% 38%, rgba(0,0,0,0) 52%, rgba(0,0,0,0) 54%),
-    radial-gradient(circle at 40% 36%, #fdfdf8 0%, #d9e2f0 62%, #aebdd4 100%);
-  -webkit-mask-image: radial-gradient(circle at 68% 34%, transparent 46%, #000 52%);
-  mask-image: radial-gradient(circle at 68% 34%, transparent 46%, #000 52%);
-  box-shadow: 0 0 14px 2px rgba(190, 205, 235, 0.35);
-}
-
 /* Timeline: mustard line, nodes, elapsed pill riding the line. */
 .timeline { position: relative; height: 34px; margin-top: 10px; }
 .timeline .track {

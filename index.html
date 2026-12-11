@@ -9,9 +9,9 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
-  <link rel="stylesheet" href="./src/styles/base.css?v=1.8.0">
-  <link rel="stylesheet" href="./src/styles/app.css?v=1.8.0">
-  <link rel="stylesheet" href="./src/styles/components.css?v=1.8.0">
+  <link rel="stylesheet" href="./src/styles/base.css?v=1.8.1">
+  <link rel="stylesheet" href="./src/styles/app.css?v=1.8.1">
+  <link rel="stylesheet" href="./src/styles/components.css?v=1.8.1">
   <script>
     // Apply the remembered language before first paint to avoid a flash.
     try {
@@ -35,11 +35,11 @@
   </script>
 </head>
 <body>
+  <div class="ambient-orb" aria-hidden="true"></div>
   <div class="scroll-edge scroll-edge-top" aria-hidden="true"></div>
   <div class="scroll-edge scroll-edge-bottom" aria-hidden="true"></div>
   <header class="topbar">
     <span class="brand">
-      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>
       <h1 data-i18n="appTitle">打卡</h1>
     </span>
     <button id="topSettingsBtn" class="topbar-btn" type="button" aria-label="设置">
@@ -55,17 +55,7 @@
           <span class="today-line"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="todayLabel"></span></span>
           <span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText"></span></span>
         </div>
-        <div class="sky" id="sky" aria-hidden="true">
-          <svg class="sky-arc" viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true"><path d="M14 78 Q160 -34 306 78"/></svg>
-          <span class="sky-star" style="left:18%;top:22%"></span>
-          <span class="sky-star" style="left:34%;top:12%"></span>
-          <span class="sky-star" style="left:58%;top:16%"></span>
-          <span class="sky-star" style="left:76%;top:10%"></span>
-          <span class="sky-star" style="left:88%;top:28%"></span>
-          <div class="sky-body" id="skyBody"><span class="sky-halo"></span><span class="sky-core"></span></div>
-          <div class="sky-horizon"></div>
-        </div>
-        <div class="hero-single" id="heroSingle">
+<div class="hero-single" id="heroSingle">
           <div class="hero-clock" id="liveClock">--:--</div>
         </div>
         <div class="hero-times" id="heroTimes" hidden>
@@ -185,7 +175,7 @@
         <p class="hint" data-i18n="dataNote">数据只保存在这台设备上，不上传。清除浏览器数据会删掉记录，请定期导出备份。</p>
       </div>
 
-      <footer class="foot">v1.8.0</footer>
+      <footer class="foot">v1.8.1</footer>
     </section>
   </main>
 
@@ -233,6 +223,6 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script type="module" src="./src/js/ui.js?v=1.8.0"></script>
+  <script type="module" src="./src/js/ui.js?v=1.8.1"></script>
 </body>
 </html>

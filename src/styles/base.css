@@ -8,7 +8,7 @@
 :root {
   color-scheme: dark;
   --page-bg: #0c1424;
-  --card-bg: rgba(255, 255, 255, 0.032);
+  --card-bg: rgba(255, 255, 255, 0.09);
   --border: rgba(255, 255, 255, 0.20);
   --hairline: rgba(255, 255, 255, 0.13);
   --text: #eef2f8;
@@ -16,6 +16,10 @@
   --navy: #f2f5fa;
   --navy-soft: rgba(255, 255, 255, 0.1);
   --mustard: #efc33f;
+  /* Ambient orb palette — set from JS by local time (dawn/noon/dusk/night). */
+  --orb-a: #7a5cff;
+  --orb-b: #2b4bd8;
+  --orb-glow: rgba(96, 110, 255, 0.42);
   --mustard-pale: rgba(239, 195, 63, 0.16);
   --mint: rgba(94, 199, 150, 0.10);
   --mint-ink: #6fd3a1;
@@ -63,6 +67,28 @@ body::before {
     radial-gradient(520px 380px at 52% 112%, rgba(226, 138, 160, 0.30), rgba(226, 138, 160, 0) 62%),
     linear-gradient(122deg, rgba(255, 214, 170, 0.10) 0%, rgba(255,255,255,0) 34%, rgba(140, 160, 255, 0.08) 72%, rgba(255,255,255,0) 100%),
     linear-gradient(180deg, #16223c 0%, #0d1628 46%, #0a1120 100%);
+}
+
+
+/* One big vivid colour orb behind the glass cards (glassmorphism needs
+   colour behind the panel or it reads as a grey sheet). Its palette is
+   driven by local time from ui.js: dawn warm orange, noon bright
+   gold/cyan, dusk orange-red, night deep blue-violet. Fixed, blurred
+   by the cards' backdrop-filter; never intercepts touches. */
+.ambient-orb {
+  position: fixed;
+  z-index: -1;
+  width: 86vmin; height: 86vmin;
+  right: -24vmin; top: -18vmin;
+  border-radius: 50%;
+  pointer-events: none !important;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 36% 34%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 42%),
+    radial-gradient(circle at 50% 50%, var(--orb-a) 0%, var(--orb-b) 58%, rgba(0,0,0,0) 74%);
+  filter: blur(28px) saturate(1.35);
+  opacity: 0.78;
+  transition: background 2.4s ease, opacity 2.4s ease;
 }
 
 /* Film grain + vignette over the backdrop, under the glass. */

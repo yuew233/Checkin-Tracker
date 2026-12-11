@@ -1,6 +1,6 @@
 // sw.js — offline support for the clock-in PWA.
 //
-// Force-update release v1.8.0: a broken v1.7.6 shell got stuck in some
+// Force-update release v1.8.1: a broken v1.7.6 shell got stuck in some
 // home-screen PWA caches. This worker skips waiting immediately, deletes
 // every older cache on activate, claims clients, and reloads open windows
 // once so the stale shell is kicked out as soon as the update is seen.
@@ -9,8 +9,8 @@
 // so a new release never mixes with stale files. Bump CACHE_NAME and the
 // ?v= asset queries in index.html/ui.js on every release.
 
-const CACHE_NAME = "clock-in-v23";
-const V = "1.8.0";
+const CACHE_NAME = "clock-in-v24";
+const V = "1.8.1";
 
 const APP_SHELL = [
   "./",

@@ -11,9 +11,9 @@ import {
   autoRemainingDays,
   monthStats,
   forecastRequired,
-} from "./domain.js?v=1.8.0";
-import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.0";
-import { getStrings } from "./i18n.js?v=1.8.0";
+} from "./domain.js?v=1.8.1";
+import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.1";
+import { getStrings } from "./i18n.js?v=1.8.1";
 
 let doc = null;
 let lang = "zh";
@@ -266,7 +266,7 @@ function renderPunch() {
     $("punchText").textContent = t("punchOut");
     btn.disabled = false;
     updateTimeline(now);
-  updateSky(now);
+  updateOrb(now);
   } else if (today && today.clockOut) {
     setStatus("done", t("doneToday"));
     single.hidden = true;
@@ -610,42 +610,27 @@ function openElapsedSeconds(now) {
 
 
 // ---------------------------------------------------------------------------
-// Sky sun/moon — a small sun rides an arc across the hero card by real
-// local time (seasonal sunrise/sunset approximation, lat ~33). At night
-// it becomes a crescent moon on the same arc with faint stars. Pure
-// decoration; updated once a minute, CSS transitions smooth the move.
+// Ambient orb — one big vivid colour orb behind the glass cards, its
+// palette driven by real local time: dawn warm orange, noon bright
+// gold/cyan, dusk orange-red, night deep blue-violet. Interpolated
+// between hour keyframes, updated once a minute, CSS transitions smooth
+// the change. Pure decoration; no sun/moon iconography.
 // ---------------------------------------------------------------------------
 
-let lastSkyMinute = -1;
+let lastOrbMinute = -1;
 
-/** Approximate sunrise/sunset (decimal hours) for the date, lat 33. */
-function sunTimes(date) {
-  const start = new Date(date.getFullYear(), 0, 0);
-  const doy = Math.floor((date - start) / 86400000);
-  const decl = (-23.44 * Math.PI / 180) * Math.cos((2 * Math.PI * (doy + 10)) / 365);
-  const lat = 33 * Math.PI / 180;
-  const cosH = Math.max(-1, Math.min(1, -Math.tan(lat) * Math.tan(decl)));
-  const halfDay = (Math.acos(cosH) * 180 / Math.PI) / 15; // hours
-  // Solar noon sits ~20 min after clock noon here; DST shifts it an hour.
-  const jan = new Date(date.getFullYear(), 0, 1).getTimezoneOffset();
-  const jul = new Date(date.getFullYear(), 6, 1).getTimezoneOffset();
-  const dst = date.getTimezoneOffset() < Math.max(jan, jul) ? 1 : 0;
-  const noon = 12.35 + dst;
-  return { rise: noon - halfDay, set: noon + halfDay };
-}
-
-/** Sky palette keyframes by hour: [hour, top, bottom, glow, halo, core, edge, stars] */
-const SKY_KEYS = [
-  [0,   "rgba(10,18,40,0.55)",  "rgba(16,28,58,0.30)",  "rgba(120,150,220,0.10)", "rgba(150,175,230,0.22)", "#f4c46e", "#e89b4e", 1],
-  [5,   "rgba(14,22,48,0.52)",  "rgba(52,44,78,0.30)",  "rgba(150,140,210,0.10)", "rgba(160,160,220,0.20)", "#f4c46e", "#e89b4e", 0.85],
-  [6.5, "rgba(44,52,96,0.42)",  "rgba(244,150,96,0.30)", "rgba(248,160,96,0.30)",  "rgba(248,160,96,0.45)",  "#f7b267", "#e07f45", 0.15],
-  [8.5, "rgba(52,84,140,0.34)", "rgba(244,196,140,0.18)", "rgba(248,205,130,0.26)", "rgba(244,196,110,0.40)", "#f6c97b", "#e89b4e", 0],
-  [12.5,"rgba(64,104,168,0.32)","rgba(190,214,244,0.14)", "rgba(255,230,170,0.30)", "rgba(250,220,150,0.42)", "#ffe3a1", "#f0b45e", 0],
-  [16,  "rgba(56,84,142,0.34)", "rgba(244,196,140,0.18)", "rgba(248,200,125,0.26)", "rgba(244,196,110,0.40)", "#f6c97b", "#e89b4e", 0],
-  [17.8,"rgba(52,52,100,0.42)", "rgba(246,140,84,0.32)",  "rgba(248,140,84,0.32)",  "rgba(248,140,84,0.46)",  "#f6a45c", "#dd7140", 0.1],
-  [19.2,"rgba(24,30,66,0.50)",  "rgba(120,74,96,0.28)",   "rgba(200,120,130,0.14)", "rgba(200,140,160,0.22)", "#f4c46e", "#e89b4e", 0.7],
-  [21,  "rgba(12,20,44,0.54)",  "rgba(20,32,64,0.30)",    "rgba(120,150,220,0.10)", "rgba(150,175,230,0.22)", "#f4c46e", "#e89b4e", 1],
-  [24,  "rgba(10,18,40,0.55)",  "rgba(16,28,58,0.30)",    "rgba(120,150,220,0.10)", "rgba(150,175,230,0.22)", "#f4c46e", "#e89b4e", 1],
+/** Orb palette keyframes by hour: [hour, orb-a, orb-b, glow] */
+const ORB_KEYS = [
+  [0,    "#5b4bd8", "#1d2f7a", "rgba(90,100,235,0.40)"],
+  [5,    "#6a4fd0", "#27306e", "rgba(120,105,225,0.38)"],
+  [6.5,  "#ff9a56", "#e85d75", "rgba(255,140,85,0.48)"],   // dawn warm orange
+  [8.5,  "#ffc46b", "#ff8f5c", "rgba(255,190,100,0.44)"],
+  [12.5, "#ffd76e", "#38c8d8", "rgba(255,215,120,0.42)"],  // noon gold/cyan
+  [16,   "#ffb45e", "#f2784b", "rgba(255,175,95,0.44)"],
+  [17.8, "#ff7a45", "#d63d63", "rgba(255,110,70,0.50)"],   // dusk orange-red
+  [19.2, "#8a4fd0", "#3a2a7a", "rgba(150,95,220,0.42)"],
+  [21,   "#5b4bd8", "#1d2f7a", "rgba(90,100,235,0.40)"],   // night blue-violet
+  [24,   "#5b4bd8", "#1d2f7a", "rgba(90,100,235,0.40)"],
 ];
 
 function rgbaParts(s) { return s.match(/[\d.]+/g).map(Number); }
@@ -654,57 +639,28 @@ function mix(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); }
 function rgbaStr(p) { return `rgba(${p[0]|0},${p[1]|0},${p[2]|0},${p[3].toFixed(3)})`; }
 function hexStr(p) { return "#" + p.map((v) => Math.round(v).toString(16).padStart(2, "0")).join(""); }
 
-function skyPalette(hour) {
+function orbPalette(hour) {
   let i = 0;
-  while (i < SKY_KEYS.length - 2 && hour > SKY_KEYS[i + 1][0]) i++;
-  const a = SKY_KEYS[i], b = SKY_KEYS[i + 1];
+  while (i < ORB_KEYS.length - 2 && hour > ORB_KEYS[i + 1][0]) i++;
+  const a = ORB_KEYS[i], b = ORB_KEYS[i + 1];
   const t = Math.max(0, Math.min(1, (hour - a[0]) / (b[0] - a[0])));
   return {
-    top: rgbaStr(mix(rgbaParts(a[1]), rgbaParts(b[1]), t)),
-    bottom: rgbaStr(mix(rgbaParts(a[2]), rgbaParts(b[2]), t)),
+    a: hexStr(mix(hexParts(a[1]), hexParts(b[1]), t)),
+    b: hexStr(mix(hexParts(a[2]), hexParts(b[2]), t)),
     glow: rgbaStr(mix(rgbaParts(a[3]), rgbaParts(b[3]), t)),
-    halo: rgbaStr(mix(rgbaParts(a[4]), rgbaParts(b[4]), t)),
-    core: hexStr(mix(hexParts(a[5]), hexParts(b[5]), t)),
-    edge: hexStr(mix(hexParts(a[6]), hexParts(b[6]), t)),
-    stars: (a[7] + (b[7] - a[7]) * t).toFixed(2),
   };
 }
 
-function updateSky(now) {
-  const sky = $("sky"), body = $("skyBody");
-  if (!sky || !body) return;
+function updateOrb(now) {
   const minute = now.getHours() * 60 + now.getMinutes();
-  if (minute === lastSkyMinute) return;
-  const first = lastSkyMinute === -1;
-  lastSkyMinute = minute;
+  if (minute === lastOrbMinute) return;
+  lastOrbMinute = minute;
   const hour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
-  const { rise, set } = sunTimes(now);
-  const isDay = hour >= rise && hour <= set;
-  // Arc progress 0..1 across the band; night moon spans sunset→sunrise.
-  let t;
-  if (isDay) t = (hour - rise) / (set - rise);
-  else {
-    const nightLen = 24 - (set - rise);
-    const sinceSet = hour > set ? hour - set : hour + 24 - set;
-    t = sinceSet / nightLen;
-  }
-  const x = 4.5 + 91 * t;                       // % across
-  const y = 93 - 74 * Math.sin(Math.PI * t);    // % down; noon highest
-  if (first) sky.classList.add("no-anim");
-  body.style.left = x.toFixed(2) + "%";
-  body.style.top = y.toFixed(2) + "%";
-  sky.classList.toggle("night", !isDay);
-  const pal = skyPalette(hour);
-  sky.style.setProperty("--sky-x", x.toFixed(1) + "%");
-  sky.style.setProperty("--sky-y", y.toFixed(1) + "%");
-  sky.style.setProperty("--sky-top", pal.top);
-  sky.style.setProperty("--sky-bottom", pal.bottom);
-  sky.style.setProperty("--sky-glow", pal.glow);
-  sky.style.setProperty("--sky-halo", pal.halo);
-  sky.style.setProperty("--sky-core", pal.core);
-  sky.style.setProperty("--sky-core-edge", pal.edge);
-  sky.style.setProperty("--sky-stars", pal.stars);
-  if (first) requestAnimationFrame(() => requestAnimationFrame(() => sky.classList.remove("no-anim")));
+  const pal = orbPalette(hour);
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty("--orb-a", pal.a);
+  rootStyle.setProperty("--orb-b", pal.b);
+  rootStyle.setProperty("--orb-glow", pal.glow);
 }
 
 // ---------------------------------------------------------------------------
@@ -721,6 +677,7 @@ function tick() {
       `<span class="ampm">${ampm(hhmm)}</span>`;
   }
   updateTimeline(now);
+  updateOrb(now);
   if (dateKey(now) !== lastRenderedDate) renderAll(); // rolled past midnight
 }
 
