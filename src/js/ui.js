@@ -11,9 +11,9 @@ import {
   autoRemainingDays,
   monthStats,
   forecastRequired,
-} from "./domain.js?v=1.8.1";
-import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.1";
-import { getStrings } from "./i18n.js?v=1.8.1";
+} from "./domain.js?v=1.8.2";
+import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.2";
+import { getStrings } from "./i18n.js?v=1.8.2";
 
 let doc = null;
 let lang = "zh";
@@ -839,6 +839,44 @@ function onImportFile(event) {
   reader.readAsText(file);
 }
 
+/** Pure-text month report for the viewed month: one "date hours" line per
+ *  completed day, then the month average. Nothing else. */
+function monthReportText() {
+  const rows = doc.days
+    .filter((d) => {
+      const dt = parseDateKey(d.date);
+      return dt.getFullYear() === viewYear && dt.getMonth() === viewMonth0 && d.clockOut;
+    })
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((d) => ({ date: d.date, minutes: durationMinutes(d.clockIn, d.clockOut) }))
+    .filter((r) => r.minutes !== null);
+  if (rows.length === 0) return null;
+  const total = rows.reduce((sum, r) => sum + r.minutes, 0);
+  const lines = rows.map((r) => `${r.date} ${hoursDecimal(r.minutes).toFixed(1)}`);
+  lines.push(`Average ${(total / 60 / rows.length).toFixed(1)}`);
+  return lines.join("\n");
+}
+
+async function onCopyMonth() {
+  const text = monthReportText();
+  if (!text) { showToast(t("noRecords")); return; }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(t("copied"));
+    return;
+  } catch (err) { /* fall through to the textarea path */ }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+  ta.remove();
+  showToast(ok ? t("copied") : t("copyFailed"));
+}
+
 let toastTimer = null;
 function showToast(msg) {
   const toast = $("toast");
@@ -885,6 +923,7 @@ function wireEvents() {
   $("rangeMonth").addEventListener("click", () => setRange("month"));
   $("rangeAll").addEventListener("click", () => setRange("all"));
   $("addDayBtn").addEventListener("click", () => openDayDialog(null));
+  $("copyMonthBtn").addEventListener("click", onCopyMonth);
   $("dialogForm").addEventListener("submit", (e) => {
     e.preventDefault();
     saveDayDialog();

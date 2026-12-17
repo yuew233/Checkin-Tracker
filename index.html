@@ -9,9 +9,9 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
-  <link rel="stylesheet" href="./src/styles/base.css?v=1.8.1">
-  <link rel="stylesheet" href="./src/styles/app.css?v=1.8.1">
-  <link rel="stylesheet" href="./src/styles/components.css?v=1.8.1">
+  <link rel="stylesheet" href="./src/styles/base.css?v=1.8.2">
+  <link rel="stylesheet" href="./src/styles/app.css?v=1.8.2">
+  <link rel="stylesheet" href="./src/styles/components.css?v=1.8.2">
   <script>
     // Apply the remembered language before first paint to avoid a flash.
     try {
@@ -147,7 +147,10 @@
       <div class="history-section">
         <div class="section-head">
           <span class="icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h2 data-i18n="history">记录</h2></span>
-          <button id="addDayBtn" class="mini-btn" type="button" data-i18n="addDay">补录</button>
+          <span class="head-actions">
+            <button id="copyMonthBtn" class="mini-btn big" type="button" data-i18n="copyMonth">复制月报</button>
+            <button id="addDayBtn" class="mini-btn big" type="button" data-i18n="addDay">补录</button>
+          </span>
         </div>
         <div id="historyList" style="margin-top: 8px;"></div>
       </div>
@@ -175,7 +178,7 @@
         <p class="hint" data-i18n="dataNote">数据只保存在这台设备上，不上传。清除浏览器数据会删掉记录，请定期导出备份。</p>
       </div>
 
-      <footer class="foot">v1.8.1</footer>
+      <footer class="foot">v1.8.2</footer>
     </section>
   </main>
 
@@ -223,6 +226,6 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script type="module" src="./src/js/ui.js?v=1.8.1"></script>
+  <script type="module" src="./src/js/ui.js?v=1.8.2"></script>
 </body>
 </html>
