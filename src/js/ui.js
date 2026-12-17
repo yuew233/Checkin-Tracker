@@ -11,9 +11,9 @@ import {
   autoRemainingDays,
   monthStats,
   forecastRequired,
-} from "./domain.js?v=1.8.4";
-import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.4";
-import { getStrings } from "./i18n.js?v=1.8.4";
+} from "./domain.js?v=1.8.5";
+import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.5";
+import { getStrings } from "./i18n.js?v=1.8.5";
 
 let doc = null;
 let lang = "zh";
@@ -429,13 +429,13 @@ function dayCard(day) {
   head.append(headRight);
   card.append(head);
 
-  const times = document.createElement("div");
+  const times = document.createElement("span");
   times.className = "day-times";
   const inF = floorHHMM(day.clockIn) ?? day.clockIn;
   times.textContent = day.clockOut
     ? `${inF} – ${floorHHMM(day.clockOut) ?? day.clockOut}`
     : `${inF} – ${t("inProgress")}`;
-  card.append(times);
+  head.insertBefore(times, headRight); // date + times + hours + icons, one row
 
   if (day.note) {
     const note = document.createElement("div");

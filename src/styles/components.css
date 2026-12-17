@@ -355,3 +355,8 @@ dialog::backdrop { background: rgba(4, 8, 18, 0.55); -webkit-backdrop-filter: bl
 .day-head-right .day-hours { margin-right: 6px; }
 .day-actions { margin-top: 0; gap: 0; }
 .icon-btn-row { width: 32px; height: 30px; }
+
+/* v1.8.5 记录卡一行：日期 + 时间段 + 工时 + 图标 */
+.day-head { gap: 6px; }
+.day-times { margin-top: 0; white-space: nowrap; }
+.day-date { white-space: nowrap; }
