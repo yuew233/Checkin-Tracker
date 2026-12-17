@@ -338,3 +338,13 @@ dialog::backdrop { background: rgba(4, 8, 18, 0.55); -webkit-backdrop-filter: bl
   color: var(--navy); min-height: 36px;
 }
 .mini-btn.big:active { transform: scale(0.96); }
+
+/* v1.8.3 图标化：添加=＋、复制=双页、编辑=铅笔、删除=垃圾桶 */
+.icon-only { display: inline-flex; align-items: center; justify-content: center; }
+.icon-only svg { width: 20px; height: 20px; display: block; }
+.mini-btn.big.icon-only { width: 48px; height: 40px; padding: 0; border-radius: 999px; }
+.pill-btn.ghost.icon-only { flex: 0 0 56px; padding: 0; }
+.danger-btn.icon-only { width: 48px; padding: 0; }
+.icon-btn-row { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 32px; padding: 0; text-decoration: none; }
+.icon-btn-row svg { width: 17px; height: 17px; display: block; }
+.day-actions { gap: 6px; }

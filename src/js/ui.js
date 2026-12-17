@@ -11,9 +11,9 @@ import {
   autoRemainingDays,
   monthStats,
   forecastRequired,
-} from "./domain.js?v=1.8.2";
-import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.2";
-import { getStrings } from "./i18n.js?v=1.8.2";
+} from "./domain.js?v=1.8.3";
+import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.3";
+import { getStrings } from "./i18n.js?v=1.8.3";
 
 let doc = null;
 let lang = "zh";
@@ -211,6 +211,11 @@ function applyI18n() {
     el.textContent = t(el.dataset.i18n);
   });
   document.title = t("appTitle");
+  // Icon-only buttons: keep tooltip/screen-reader labels in the UI language.
+  for (const [id, key] of [["manualBtn", "manualAdd"], ["addDayBtn", "addDay"], ["copyMonthBtn", "copyMonth"], ["dialogDeleteBtn", "deleteBtn"]]) {
+    const el = $(id);
+    if (el) { el.title = t(key); el.setAttribute("aria-label", t(key)); }
+  }
   $("langZh").classList.toggle("active", lang === "zh");
   $("langEn").classList.toggle("active", lang === "en");
 }
@@ -440,13 +445,17 @@ function dayCard(day) {
   actions.className = "day-actions";
   const editBtn = document.createElement("button");
   editBtn.type = "button";
-  editBtn.className = "mini-btn";
-  editBtn.textContent = t("edit");
+  editBtn.className = "mini-btn icon-btn-row";
+  editBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>';
+  editBtn.title = t("edit");
+  editBtn.setAttribute("aria-label", t("edit"));
   editBtn.addEventListener("click", () => openDayDialog(day.date));
   const delBtn = document.createElement("button");
   delBtn.type = "button";
-  delBtn.className = "mini-btn danger";
-  delBtn.textContent = t("deleteBtn");
+  delBtn.className = "mini-btn danger icon-btn-row";
+  delBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>';
+  delBtn.title = t("deleteBtn");
+  delBtn.setAttribute("aria-label", t("deleteBtn"));
   delBtn.addEventListener("click", () => deleteDay(day.date));
   actions.append(editBtn, delBtn);
   card.append(actions);

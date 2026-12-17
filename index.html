@@ -9,9 +9,9 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icons/icon.svg">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
-  <link rel="stylesheet" href="./src/styles/base.css?v=1.8.2">
-  <link rel="stylesheet" href="./src/styles/app.css?v=1.8.2">
-  <link rel="stylesheet" href="./src/styles/components.css?v=1.8.2">
+  <link rel="stylesheet" href="./src/styles/base.css?v=1.8.3">
+  <link rel="stylesheet" href="./src/styles/app.css?v=1.8.3">
+  <link rel="stylesheet" href="./src/styles/components.css?v=1.8.3">
   <script>
     // Apply the remembered language before first paint to avoid a flash.
     try {
@@ -83,7 +83,7 @@
         </div>
         <div class="ask-actions">
           <button id="punchBtn" class="pill-btn primary" type="button"><span id="punchText"></span></button>
-          <button id="manualBtn" class="pill-btn ghost" type="button" data-i18n="manualAdd">补录</button>
+          <button id="manualBtn" class="pill-btn ghost icon-only" type="button" aria-label="补录" title="补录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         </div>
       </div>
 
@@ -148,8 +148,8 @@
         <div class="section-head">
           <span class="icon-label"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h2 data-i18n="history">记录</h2></span>
           <span class="head-actions">
-            <button id="copyMonthBtn" class="mini-btn big" type="button" data-i18n="copyMonth">复制月报</button>
-            <button id="addDayBtn" class="mini-btn big" type="button" data-i18n="addDay">补录</button>
+            <button id="copyMonthBtn" class="mini-btn big icon-only" type="button" aria-label="复制月报" title="复制月报"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <button id="addDayBtn" class="mini-btn big icon-only" type="button" aria-label="补录" title="补录"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
           </span>
         </div>
         <div id="historyList" style="margin-top: 8px;"></div>
@@ -178,7 +178,7 @@
         <p class="hint" data-i18n="dataNote">数据只保存在这台设备上，不上传。清除浏览器数据会删掉记录，请定期导出备份。</p>
       </div>
 
-      <footer class="foot">v1.8.2</footer>
+      <footer class="foot">v1.8.3</footer>
     </section>
   </main>
 
@@ -218,7 +218,7 @@
       </div>
       <div class="dialog-actions">
         <button id="dialogSaveBtn" class="action-btn" type="submit" data-i18n="save">保存</button>
-        <button id="dialogDeleteBtn" class="danger-btn" type="button" data-i18n="deleteBtn" hidden>删除</button>
+        <button id="dialogDeleteBtn" class="danger-btn icon-only" type="button" aria-label="删除" title="删除" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg></button>
         <button id="dialogCancelBtn" class="action-btn secondary" type="button" data-i18n="cancel">取消</button>
       </div>
     </form>
@@ -226,6 +226,6 @@
 
   <div id="toast" class="toast" hidden></div>
 
-  <script type="module" src="./src/js/ui.js?v=1.8.2"></script>
+  <script type="module" src="./src/js/ui.js?v=1.8.3"></script>
 </body>
 </html>
