@@ -11,9 +11,9 @@ import {
   autoRemainingDays,
   monthStats,
   forecastRequired,
-} from "./domain.js?v=1.8.3";
-import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.3";
-import { getStrings } from "./i18n.js?v=1.8.3";
+} from "./domain.js?v=1.8.4";
+import { loadDoc, saveDoc, exportJSON, parseBackup, mergeDocs, LANG_KEY } from "./state.js?v=1.8.4";
+import { getStrings } from "./i18n.js?v=1.8.4";
 
 let doc = null;
 let lang = "zh";
@@ -423,7 +423,10 @@ function dayCard(day) {
     hoursEl.textContent = t("inProgress");
     hoursEl.classList.add("in-progress");
   }
-  head.append(hoursEl);
+  const headRight = document.createElement("span");
+  headRight.className = "day-head-right";
+  headRight.append(hoursEl);
+  head.append(headRight);
   card.append(head);
 
   const times = document.createElement("div");
@@ -458,7 +461,7 @@ function dayCard(day) {
   delBtn.setAttribute("aria-label", t("deleteBtn"));
   delBtn.addEventListener("click", () => deleteDay(day.date));
   actions.append(editBtn, delBtn);
-  card.append(actions);
+  headRight.append(actions); // icons share the date/hours row, no extra line
 
   return card;
 }

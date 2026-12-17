@@ -348,3 +348,10 @@ dialog::backdrop { background: rgba(4, 8, 18, 0.55); -webkit-backdrop-filter: bl
 .icon-btn-row { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 32px; padding: 0; text-decoration: none; }
 .icon-btn-row svg { width: 17px; height: 17px; display: block; }
 .day-actions { gap: 6px; }
+
+/* v1.8.4 记录卡：编辑/删除图标并入日期行右侧，不再单独一行 */
+.day-head { align-items: center; }
+.day-head-right { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; }
+.day-head-right .day-hours { margin-right: 6px; }
+.day-actions { margin-top: 0; gap: 0; }
+.icon-btn-row { width: 32px; height: 30px; }
